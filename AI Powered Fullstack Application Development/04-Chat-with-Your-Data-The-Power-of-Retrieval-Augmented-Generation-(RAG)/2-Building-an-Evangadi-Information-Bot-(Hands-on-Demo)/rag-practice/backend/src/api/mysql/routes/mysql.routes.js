@@ -1,16 +1,23 @@
-import express from "express";
+import express from 'express';
 import { handleTextUpload } from '../../../middleware/upload.js';
-
+import { queryAssistantValidation } from '../../shared/validation/rag.validation.js';
 import {
-  postMysqlController
+  getMysqlController,
+  postMysqlController,
 } from '../controller/mysql.controller.js';
 
-
-const mysqlRouter = express.Router();
-
+const router = express.Router();
 
 /**
  * @route POST /api/mysql
  * @desc Upload a .txt file, chunk, embed, and store in MySQL
  */
-mysqlRouter.post('/', handleTextUpload, postMysqlController);
+router.post('/', handleTextUpload, postMysqlController);
+
+/**
+ * @route GET /api/mysql
+ * @desc Query the MySQL RAG assistant
+ */
+router.get('/', queryAssistantValidation, getMysqlController);
+
+export default router;
