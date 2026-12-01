@@ -2,6 +2,7 @@ import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
 import { db } from './db/db.config.js';
+import { mainRouter } from './src/api/routes.js';
 
 const app = express();
 const port = process.env.PORT || 3788;
@@ -17,6 +18,8 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date() });
 });
+
+app.use("/api", mainRouter);
 
 // Verify the DB connection before accepting traffic, then start listening
 const startServer = async () => {
